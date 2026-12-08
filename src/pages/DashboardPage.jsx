@@ -2,13 +2,13 @@ import { Fragment, useState } from 'react'
 import Card from '../components/Card'
 import CoverArt from '../components/CoverArt'
 import Donut from '../components/Donut'
+import ShareReport from '../components/ShareReport'
 import StatCard from '../components/StatCard'
 import Tabs from '../components/Tabs'
 import TrackRow from '../components/TrackRow'
 import { artists, latest, topArtists, topTracks, tracks } from '../data/music'
-import { eras, genres, loyaltyByTimeframe, rhythmDays, tasteGenres, tasteWeeks } from '../data/app'
+import { eras, genres, loyaltyByTimeframe, rhythmDays, tasteGenres, tasteWeeks, timeframeScale } from '../data/app'
 
-const scale = { Day: 0.15, Week: 1, Month: 4.2, Year: 50 }
 const versions = [['Live Audio', 12], ['Studio Version', 8]]
 const heading = 'mb-3 text-sm font-bold'
 
@@ -268,18 +268,28 @@ export default function DashboardPage({ go }) {
   const [timeframe, setTimeframe] = useState('Week')
   const [mode, setMode] = useState('Detailed')
   const [showVersions, setShowVersions] = useState(true)
-  const times = (value) => Math.max(1, Math.round(value * scale[timeframe]))
+  const [showReport, setShowReport] = useState(false)
+  const times = (value) => Math.max(1, Math.round(value * timeframeScale[timeframe]))
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Tabs label="Timeframe" options={Object.keys(scale)} value={timeframe} onChange={setTimeframe} />
-        <Tabs label="View" options={['Quick', 'Detailed']} value={mode} onChange={setMode} />
+        <Tabs label="Timeframe" options={Object.keys(timeframeScale)} value={timeframe} onChange={setTimeframe} />
+        <div className="flex items-center gap-2">
+          <Tabs label="View" options={['Quick', 'Detailed']} value={mode} onChange={setMode} />
+          <button
+            type="button"
+            onClick={() => setShowReport(true)}
+            className="rounded-full bg-accent px-4 py-1.5 text-xs font-bold text-black transition-opacity hover:opacity-85"
+          >
+            ↗ Share report
+          </button>
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
         <StatCard label="Total tracks" value={times(140)} note={`+14% over last ${timeframe.toLowerCase()}`} noteClass="text-green" />
-        <StatCard label="Hours listened" value={(18.5 * scale[timeframe]).toFixed(1)} note="Across all platforms" />
+        <StatCard label="Hours listened" value={(18.5 * timeframeScale[timeframe]).toFixed(1)} note="Across all platforms" />
         <StatCard label="Top genre" value="Alternative" note="42% listening volume" noteClass="text-purple" />
       </div>
 
@@ -387,6 +397,8 @@ export default function DashboardPage({ go }) {
           </section>
         </>
       )}
+
+      {showReport && <ShareReport timeframe={timeframe} onClose={() => setShowReport(false)} />}
     </div>
   )
 }

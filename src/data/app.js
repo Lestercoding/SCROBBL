@@ -41,6 +41,9 @@ export const tasteGenres = [
 
 export const rhythmDays = ['Mon', 'Wed', 'Fri', 'Sun']
 
+// Shared by the dashboard stats and the share poster so they always agree.
+export const timeframeScale = { Day: 0.15, Week: 1, Month: 4.2, Year: 50 }
+
 export const defaultThemeColors = {
   pink: '#FF2A85',
   green: '#00F59B',
