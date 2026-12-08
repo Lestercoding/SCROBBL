@@ -91,7 +91,7 @@ export const tracks = {
 
   // All Time Low — Umbrella & Nothing Personal
   umb: { title: 'Umbrella', artists: ['atl'], albumId: 'umbrella', album: 'Umbrella', cover: cover('umb'), plays: 7 },
-  dear: { title: 'Dear Maria, Count Me In', artists: ['atl'], albumId: 'umbrella', album: 'Umbrella', cover: cover('umb'), plays: 14 },
+  dear: { title: 'Dear Maria, Count Me In', artists: ['atl'], albumId: 'nothing-personal', album: 'Nothing Personal', cover: cover('nothing-personal'), plays: 14 },
   weig: { title: 'Weightless', artists: ['atl'], albumId: 'nothing-personal', album: 'Nothing Personal', cover: cover('nothing-personal'), plays: 11 },
 }
 
@@ -119,5 +119,5 @@ export function albumsBy(id) {
   const exclude = tracks[id] ? mine.albumId : id
   return Object.entries(albums)
     .filter(([key, a]) => key !== exclude && a.artists.some((artistId) => mine.artists.includes(artistId)))
-    .map(([key, a]) => ({ id: key, album: a.title, cover: a.cover, year: a.year }))
+    .map(([key, a]) => ({ id: key, ...a }))
 }
