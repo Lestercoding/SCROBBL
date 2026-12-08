@@ -1,9 +1,10 @@
 import AlbumRow from '../components/AlbumRow'
+import ArtistLinks from '../components/ArtistLinks'
 import Card from '../components/Card'
 import CoverArt from '../components/CoverArt'
 import StatCard from '../components/StatCard'
 import TrackRow from '../components/TrackRow'
-import { albumTotalPlays, albums, albumsBy, artistLine, tracks, tracksInAlbum } from '../data/music'
+import { albumTotalPlays, albums, albumsBy, tracks, tracksInAlbum } from '../data/music'
 
 const heading = 'mb-3 text-sm font-bold'
 
@@ -59,7 +60,7 @@ function TrackDetails({ id, go }) {
         <div className="pt-2">
           <span className="text-[11px] font-bold uppercase tracking-wide text-muted">Track</span>
           <h1 className="mt-1 text-4xl font-bold md:text-5xl">{track.title}</h1>
-          <p className="mt-3 text-xl font-semibold text-accent">{artistLine(track)}</p>
+          <ArtistLinks ids={track.artists} className="mt-3 block text-xl font-semibold text-accent" linkClass="hover:underline" />
           <p className="mt-2 text-muted">
             From{' '}
             <button type="button" onClick={() => go('album', track.albumId)} className="font-semibold text-fg hover:text-accent hover:underline">
@@ -86,7 +87,12 @@ function TrackDetails({ id, go }) {
             {!albumTracks.length && <p className="p-4 text-sm text-muted">No tracks from this album in your library yet.</p>}
           </Card>
         </section>
-        <AlbumList title="More albums by this artist" albums={relatedAlbums} go={go} empty="No other albums by this artist in your library yet." />
+        <AlbumList
+          title={<>More albums by <ArtistLinks ids={track.artists} /></>}
+          albums={relatedAlbums}
+          go={go}
+          empty="No other albums by this artist in your library yet."
+        />
       </div>
     </div>
   )
@@ -107,7 +113,7 @@ function AlbumDetails({ id, go }) {
         <div className="pt-2">
           <span className="text-[11px] font-bold uppercase tracking-wide text-muted">Album</span>
           <h1 className="mt-1 text-4xl font-bold md:text-5xl">{album.title}</h1>
-          <p className="mt-3 text-xl font-semibold text-accent">{artistLine(album)}</p>
+          <ArtistLinks ids={album.artists} className="mt-3 block text-xl font-semibold text-accent" linkClass="hover:underline" />
           <p className="mt-2 text-muted">{album.year}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <StatCard label="Your plays" value={albumTotalPlays(id)} />
@@ -129,7 +135,7 @@ function AlbumDetails({ id, go }) {
           </Card>
         </section>
         <AlbumList
-          title={`More albums by ${artistLine(album)}`}
+          title={<>More albums by <ArtistLinks ids={album.artists} /></>}
           albums={relatedAlbums}
           go={go}
           empty="No other albums by this artist in your library yet."

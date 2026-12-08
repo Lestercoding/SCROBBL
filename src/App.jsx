@@ -4,6 +4,7 @@ import useTheme from './hooks/useTheme'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import AuthPage from './pages/AuthPage'
+import ArtistPage from './pages/ArtistPage'
 import DashboardPage from './pages/DashboardPage'
 import ProfilePage from './pages/ProfilePage'
 import SettingsPage from './pages/SettingsPage'
@@ -22,6 +23,7 @@ export default function App() {
   let content = <DashboardPage go={go} />
   if (page === 'profile') content = <ProfilePage go={go} />
   if (page === 'music' || page === 'album') content = <TrackPage key={`${page}/${id || ''}`} id={id} kind={page} go={go} />
+  if (page === 'artist') content = <ArtistPage key={`artist/${id || ''}`} id={id} go={go} />
   if (page === 'settings') {
     content = (
       <SettingsPage

@@ -9,4 +9,4 @@ export function img(path) {
 }
 
 export const cover = (name) => img(`covers/${name}.jpg`)
-export const artistPhoto = (name) => img(`artists/${name}.png`)
+export const artistPhoto = (name) => img(`artists/${name}.jpg`)

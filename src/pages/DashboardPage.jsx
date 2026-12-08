@@ -297,7 +297,13 @@ export default function DashboardPage({ go }) {
             <h2 className={heading}>Top 5 artists</h2>
             <Card className="p-2">
               {topArtists.map(([id, plays], i) => (
-                <div key={id} className="flex items-center gap-3 p-3">
+                <div key={id} className="relative flex items-center gap-3 rounded-lg p-3 hover:bg-fg/5">
+                  <button
+                    type="button"
+                    onClick={() => go('artist', id)}
+                    aria-label={`Open ${artists[id].name}`}
+                    className="absolute inset-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                  />
                   <span className={`w-5 text-sm font-bold ${i === 0 ? 'text-accent' : ''}`}>{i + 1}</span>
                   <CoverArt src={artists[id].photo} name={artists[id].name} size={40} round />
                   <span className="min-w-0 flex-1">

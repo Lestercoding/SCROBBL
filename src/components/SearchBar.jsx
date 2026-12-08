@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import CoverArt from './CoverArt'
-import { albums, artistLine, tracks } from '../data/music'
+import { albums, artistLine, artists, tracks } from '../data/music'
 
-// Songs and albums are searched together so every result can open its own page.
+// Artists come first so a name search can always open the artist page directly.
 const catalogue = [
+  ...Object.entries(artists).map(([id, artist]) => ({
+    key: `artist:${id}`,
+    type: 'Artist',
+    label: artist.name,
+    sub: artist.genre,
+    cover: artist.photo,
+    to: ['artist', id],
+    terms: `${artist.name} ${artist.genre}`,
+  })),
   ...Object.entries(tracks).map(([id, track]) => ({
     key: `song:${id}`,
     type: 'Song',

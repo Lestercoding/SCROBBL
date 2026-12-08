@@ -1,14 +1,14 @@
 import { artistPhoto, cover } from './images'
 
-// Artists without a photo simply have no `photo`; CoverArt shows initials for them.
+// Artist photos live with the rest of the artwork; CoverArt shows initials as a fallback.
 export const artists = {
   top: { name: 'Twenty One Pilots', genre: 'Alternative, Rock', photo: artistPhoto('21p') },
   ptv: { name: 'Pierce the Veil', genre: 'Post-Hardcore', photo: artistPhoto('ptv') },
   sanz: { name: 'San-Z', genre: 'Electronic', photo: artistPhoto('sanz') },
   hoyo: { name: 'HOYO-Mix', genre: 'Soundtrack, Electronic', photo: artistPhoto('hoyomix') },
   yoru: { name: 'Yorushika', genre: 'J-Pop, J-Rock', photo: artistPhoto('yorushika') },
-  udc: { name: 'UNDEAD CORPORATION', genre: 'Metal, Doujin' },
-  atl: { name: 'All Time Low', genre: 'Pop Punk, Alt Rock' },
+  udc: { name: 'UNDEAD CORPORATION', genre: 'Metal, Doujin', photo: artistPhoto('udc') },
+  atl: { name: 'All Time Low', genre: 'Pop Punk, Alt Rock', photo: artistPhoto('atl') },
 }
 
 export const albums = {
@@ -112,6 +112,16 @@ export const tracksInAlbum = (albumId) =>
 
 export const sameAlbum = (id) =>
   Object.entries(tracks).filter(([key, t]) => key !== id && t.albumId === tracks[id].albumId)
+
+export const tracksByArtist = (artistId) =>
+  Object.entries(tracks)
+    .filter(([, track]) => track.artists.includes(artistId))
+    .sort((a, b) => b[1].plays - a[1].plays)
+
+export const albumsByArtist = (artistId) =>
+  Object.entries(albums)
+    .filter(([, album]) => album.artists.includes(artistId))
+    .sort((a, b) => b[1].year - a[1].year)
 
 export function albumsBy(id) {
   const mine = tracks[id] || albums[id]

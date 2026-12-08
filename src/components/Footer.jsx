@@ -14,7 +14,17 @@ export default function Footer({ liveName }) {
       {footerColumns.map(([title, ...links]) => (
         <div key={title} className="space-y-2">
           <b className="block text-xs text-fg">{title}</b>
-          {links.map((link) => <p key={link}>{link}</p>)}
+          {links.map((link) => (
+            <p key={link}>
+              <a
+                href="#"
+                onClick={(event) => event.preventDefault()}
+                className="rounded-sm transition-colors hover:text-fg hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                {link}
+              </a>
+            </p>
+          ))}
         </div>
       ))}
     </footer>
